@@ -1,0 +1,13 @@
+# Godot 4 generated files
+.godot/
+.nomedia
+
+# Build outputs
+build/
+*.apk
+*.aab
+*.idsig
+
+# Signing keys (never commit secrets)
+*.keystore
+*.jks

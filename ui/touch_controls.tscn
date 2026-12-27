@@ -1,0 +1,275 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/touch_controls.gd" id="1_touch"]
+
+[sub_resource type="SystemFont" id="SystemFont_ui"]
+font_names = PackedStringArray("Noto Sans Arabic", "Droid Sans Arabic", "sans-serif")
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_move"]
+bg_color = Color(0.09, 0.14, 0.2, 0.78)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.84, 0.9, 0.96, 0.86)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.38)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jump"]
+bg_color = Color(0.84, 0.56, 0.12, 0.84)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(1, 0.92, 0.68, 0.95)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0, 0, 0, 0.42)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rewind"]
+bg_color = Color(0.11, 0.46, 0.66, 0.82)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.56, 0.88, 1, 0.94)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.38)
+shadow_size = 7
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_restart"]
+bg_color = Color(0.24, 0.17, 0.2, 0.84)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.94, 0.72, 0.66, 0.88)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_touch")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftCluster" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -132.0
+offset_right = 256.0
+offset_bottom = -28.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="LeftBtn" type="PanelContainer" parent="Root/LeftCluster"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_move")
+
+[node name="Inner" type="Control" parent="Root/LeftCluster/LeftBtn"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Arrow" type="Polygon2D" parent="Root/LeftCluster/LeftBtn/Inner"]
+position = Vector2(49, 36)
+color = Color(0.97, 0.96, 0.94, 0.96)
+polygon = PackedVector2Array(-18, 0, 14, -18, 14, 18)
+
+[node name="Label" type="Label" parent="Root/LeftCluster/LeftBtn/Inner"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -34.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9, 0.94, 0.98, 0.9)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 18
+text = "يسار"
+horizontal_alignment = 1
+text_direction = 2
+
+[node name="RightBtn" type="PanelContainer" parent="Root/LeftCluster"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_move")
+
+[node name="Inner" type="Control" parent="Root/LeftCluster/RightBtn"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Arrow" type="Polygon2D" parent="Root/LeftCluster/RightBtn/Inner"]
+position = Vector2(49, 36)
+color = Color(0.97, 0.96, 0.94, 0.96)
+polygon = PackedVector2Array(18, 0, -14, -18, -14, 18)
+
+[node name="Label" type="Label" parent="Root/LeftCluster/RightBtn/Inner"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -34.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9, 0.94, 0.98, 0.9)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 18
+text = "يمين"
+horizontal_alignment = 1
+text_direction = 2
+
+[node name="RightCluster" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -262.0
+offset_top = -146.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 2
+
+[node name="RewindBtn" type="PanelContainer" parent="Root/RightCluster"]
+custom_minimum_size = Vector2(98, 98)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rewind")
+
+[node name="Inner" type="Control" parent="Root/RightCluster/RewindBtn"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IconLeft" type="Polygon2D" parent="Root/RightCluster/RewindBtn/Inner"]
+position = Vector2(36, 28)
+color = Color(0.93, 0.99, 1, 0.98)
+polygon = PackedVector2Array(-11, 0, 5, -11, 5, 11)
+
+[node name="IconRight" type="Polygon2D" parent="Root/RightCluster/RewindBtn/Inner"]
+position = Vector2(54, 28)
+color = Color(0.93, 0.99, 1, 0.98)
+polygon = PackedVector2Array(-11, 0, 5, -11, 5, 11)
+
+[node name="Label" type="Label" parent="Root/RightCluster/RewindBtn/Inner"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.94, 0.99, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 16
+text = "إعادة
+الزمن"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_direction = 2
+
+[node name="JumpBtn" type="PanelContainer" parent="Root/RightCluster"]
+custom_minimum_size = Vector2(118, 118)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jump")
+
+[node name="Inner" type="Control" parent="Root/RightCluster/JumpBtn"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Arrow" type="Polygon2D" parent="Root/RightCluster/JumpBtn/Inner"]
+position = Vector2(56, 38)
+color = Color(1, 0.99, 0.94, 0.98)
+polygon = PackedVector2Array(0, -18, 20, 14, -20, 14)
+
+[node name="Label" type="Label" parent="Root/RightCluster/JumpBtn/Inner"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -38.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.99, 0.94, 1)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 24
+text = "قفز"
+horizontal_alignment = 1
+text_direction = 2
+
+[node name="TopRightCluster" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = 48.0
+offset_right = -24.0
+offset_bottom = 100.0
+grow_horizontal = 0
+mouse_filter = 2
+alignment = 2
+
+[node name="RestartBtn" type="PanelContainer" parent="Root/TopRightCluster"]
+custom_minimum_size = Vector2(100, 52)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_restart")
+
+[node name="Label" type="Label" parent="Root/TopRightCluster/RestartBtn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.92, 0.9, 1)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 19
+text = "إعادة"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_direction = 2

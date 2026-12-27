@@ -1,0 +1,377 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_1.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/floor_button.tscn" id="2_button"]
+[ext_resource type="PackedScene" path="res://scenes/locked_door.tscn" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/mailbox.tscn" id="4_mailbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1280, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(1280, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side_wall"]
+size = Vector2(40, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_small"]
+size = Vector2(140, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_ledge"]
+size = Vector2(200, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chamber_wall"]
+size = Vector2(40, 400)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Decorations" type="Node2D" parent="."]
+z_index = -2
+
+[node name="StartLanternCone" type="Polygon2D" parent="Decorations"]
+color = Color(1, 0.84, 0.45, 0.1)
+polygon = PackedVector2Array(58, 456, 12, 560, 108, 560)
+
+[node name="StartLanternPole" type="ColorRect" parent="Decorations"]
+offset_left = 54.0
+offset_top = 458.0
+offset_right = 62.0
+offset_bottom = 560.0
+color = Color(0.16, 0.19, 0.23, 1)
+
+[node name="StartLanternHead" type="ColorRect" parent="Decorations"]
+offset_left = 48.0
+offset_top = 446.0
+offset_right = 68.0
+offset_bottom = 462.0
+color = Color(0.99, 0.86, 0.44, 1)
+
+[node name="GoalLanternCone" type="Polygon2D" parent="Decorations"]
+color = Color(1, 0.84, 0.45, 0.12)
+polygon = PackedVector2Array(1204, 456, 1148, 560, 1254, 560)
+
+[node name="GoalLanternPole" type="ColorRect" parent="Decorations"]
+offset_left = 1200.0
+offset_top = 458.0
+offset_right = 1208.0
+offset_bottom = 560.0
+color = Color(0.16, 0.19, 0.23, 1)
+
+[node name="GoalLanternHead" type="ColorRect" parent="Decorations"]
+offset_left = 1194.0
+offset_top = 446.0
+offset_right = 1214.0
+offset_bottom = 462.0
+color = Color(0.99, 0.86, 0.44, 1)
+
+[node name="ChamberFloorTint" type="ColorRect" parent="Decorations"]
+offset_left = 940.0
+offset_top = 440.0
+offset_right = 1280.0
+offset_bottom = 560.0
+color = Color(0.14, 0.34, 0.28, 0.14)
+
+[node name="SignalWireBack" type="Line2D" parent="."]
+z_index = -1
+points = PackedVector2Array(640, 282, 640, 340, 920, 340, 920, 440)
+width = 12.0
+default_color = Color(0.14, 0.16, 0.2, 0.9)
+
+[node name="SignalWire" type="Line2D" parent="."]
+z_index = -1
+points = PackedVector2Array(640, 282, 640, 340, 920, 340, 920, 440)
+width = 5.0
+default_color = Color(0.94, 0.71, 0.16, 0.78)
+
+[node name="Junction1" type="ColorRect" parent="."]
+z_index = -1
+offset_left = 632.0
+offset_top = 332.0
+offset_right = 648.0
+offset_bottom = 348.0
+color = Color(0.28, 0.3, 0.34, 1)
+
+[node name="Junction2" type="ColorRect" parent="."]
+z_index = -1
+offset_left = 912.0
+offset_top = 332.0
+offset_right = 928.0
+offset_bottom = 348.0
+color = Color(0.28, 0.3, 0.34, 1)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(640, 640)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Visual" type="ColorRect" parent="Ground"]
+offset_left = -640.0
+offset_top = -80.0
+offset_right = 640.0
+offset_bottom = 80.0
+color = Color(0.22, 0.19, 0.18, 1)
+
+[node name="BrickCourse1" type="ColorRect" parent="Ground"]
+offset_left = -640.0
+offset_top = -62.0
+offset_right = 640.0
+offset_bottom = -58.0
+color = Color(0.15, 0.13, 0.13, 0.65)
+
+[node name="BrickCourse2" type="ColorRect" parent="Ground"]
+offset_left = -640.0
+offset_top = -34.0
+offset_right = 640.0
+offset_bottom = -30.0
+color = Color(0.15, 0.13, 0.13, 0.65)
+
+[node name="TopTrim" type="ColorRect" parent="Ground"]
+offset_left = -640.0
+offset_top = -80.0
+offset_right = 640.0
+offset_bottom = -68.0
+color = Color(0.56, 0.45, 0.35, 1)
+
+[node name="TopHighlight" type="ColorRect" parent="Ground"]
+offset_left = -640.0
+offset_top = -80.0
+offset_right = 640.0
+offset_bottom = -77.0
+color = Color(0.84, 0.72, 0.56, 0.85)
+
+[node name="Ceiling" type="StaticBody2D" parent="."]
+position = Vector2(640, 20)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="Visual" type="ColorRect" parent="Ceiling"]
+offset_left = -640.0
+offset_top = -20.0
+offset_right = 640.0
+offset_bottom = 20.0
+color = Color(0.16, 0.15, 0.17, 1)
+
+[node name="Trim" type="ColorRect" parent="Ceiling"]
+offset_left = -640.0
+offset_top = 14.0
+offset_right = 640.0
+offset_bottom = 20.0
+color = Color(0.38, 0.32, 0.28, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-20, 360)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("RectangleShape2D_side_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(1300, 360)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("RectangleShape2D_side_wall")
+
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(270, 478)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("RectangleShape2D_plat_small")
+
+[node name="Shadow" type="ColorRect" parent="Platform1"]
+offset_left = -68.0
+offset_top = 10.0
+offset_right = 72.0
+offset_bottom = 16.0
+color = Color(0, 0, 0, 0.24)
+
+[node name="BracketL" type="Polygon2D" parent="Platform1"]
+color = Color(0.24, 0.2, 0.19, 1)
+polygon = PackedVector2Array(-62, 10, -48, 10, -62, 24)
+
+[node name="BracketR" type="Polygon2D" parent="Platform1"]
+color = Color(0.24, 0.2, 0.19, 1)
+polygon = PackedVector2Array(62, 10, 48, 10, 62, 24)
+
+[node name="Visual" type="ColorRect" parent="Platform1"]
+offset_left = -70.0
+offset_top = -10.0
+offset_right = 70.0
+offset_bottom = 10.0
+color = Color(0.32, 0.26, 0.22, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Platform1"]
+offset_left = -70.0
+offset_top = -10.0
+offset_right = 70.0
+offset_bottom = -4.0
+color = Color(0.76, 0.58, 0.34, 1)
+
+[node name="RivetL" type="ColorRect" parent="Platform1"]
+offset_left = -62.0
+offset_top = 1.0
+offset_right = -56.0
+offset_bottom = 5.0
+color = Color(0.86, 0.72, 0.42, 0.85)
+
+[node name="RivetR" type="ColorRect" parent="Platform1"]
+offset_left = 56.0
+offset_top = 1.0
+offset_right = 62.0
+offset_bottom = 5.0
+color = Color(0.86, 0.72, 0.42, 0.85)
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(440, 386)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("RectangleShape2D_plat_small")
+
+[node name="Shadow" type="ColorRect" parent="Platform2"]
+offset_left = -68.0
+offset_top = 10.0
+offset_right = 72.0
+offset_bottom = 16.0
+color = Color(0, 0, 0, 0.24)
+
+[node name="BracketL" type="Polygon2D" parent="Platform2"]
+color = Color(0.24, 0.2, 0.19, 1)
+polygon = PackedVector2Array(-62, 10, -48, 10, -62, 24)
+
+[node name="BracketR" type="Polygon2D" parent="Platform2"]
+color = Color(0.24, 0.2, 0.19, 1)
+polygon = PackedVector2Array(62, 10, 48, 10, 62, 24)
+
+[node name="Visual" type="ColorRect" parent="Platform2"]
+offset_left = -70.0
+offset_top = -10.0
+offset_right = 70.0
+offset_bottom = 10.0
+color = Color(0.32, 0.26, 0.22, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Platform2"]
+offset_left = -70.0
+offset_top = -10.0
+offset_right = 70.0
+offset_bottom = -4.0
+color = Color(0.76, 0.58, 0.34, 1)
+
+[node name="RivetL" type="ColorRect" parent="Platform2"]
+offset_left = -62.0
+offset_top = 1.0
+offset_right = -56.0
+offset_bottom = 5.0
+color = Color(0.86, 0.72, 0.42, 0.85)
+
+[node name="RivetR" type="ColorRect" parent="Platform2"]
+offset_left = 56.0
+offset_top = 1.0
+offset_right = 62.0
+offset_bottom = 5.0
+color = Color(0.86, 0.72, 0.42, 0.85)
+
+[node name="ButtonLedge" type="StaticBody2D" parent="."]
+position = Vector2(640, 294)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonLedge"]
+shape = SubResource("RectangleShape2D_plat_ledge")
+
+[node name="Shadow" type="ColorRect" parent="ButtonLedge"]
+offset_left = -98.0
+offset_top = 12.0
+offset_right = 102.0
+offset_bottom = 19.0
+color = Color(0, 0, 0, 0.28)
+
+[node name="BracketL" type="Polygon2D" parent="ButtonLedge"]
+color = Color(0.24, 0.2, 0.19, 1)
+polygon = PackedVector2Array(-90, 12, -72, 12, -90, 30)
+
+[node name="BracketR" type="Polygon2D" parent="ButtonLedge"]
+color = Color(0.24, 0.2, 0.19, 1)
+polygon = PackedVector2Array(90, 12, 72, 12, 90, 30)
+
+[node name="Visual" type="ColorRect" parent="ButtonLedge"]
+offset_left = -100.0
+offset_top = -12.0
+offset_right = 100.0
+offset_bottom = 12.0
+color = Color(0.3, 0.25, 0.22, 1)
+
+[node name="TopTrim" type="ColorRect" parent="ButtonLedge"]
+offset_left = -100.0
+offset_top = -12.0
+offset_right = 100.0
+offset_bottom = -5.0
+color = Color(0.95, 0.73, 0.18, 1)
+
+[node name="RivetL" type="ColorRect" parent="ButtonLedge"]
+offset_left = -90.0
+offset_top = 2.0
+offset_right = -84.0
+offset_bottom = 6.0
+color = Color(0.94, 0.78, 0.36, 0.9)
+
+[node name="RivetR" type="ColorRect" parent="ButtonLedge"]
+offset_left = 84.0
+offset_top = 2.0
+offset_right = 90.0
+offset_bottom = 6.0
+color = Color(0.94, 0.78, 0.36, 0.9)
+
+[node name="LockedDoor" parent="." instance=ExtResource("3_door")]
+z_index = -1
+position = Vector2(920, 500)
+
+[node name="ChamberWallTop" type="StaticBody2D" parent="."]
+position = Vector2(920, 240)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChamberWallTop"]
+shape = SubResource("RectangleShape2D_chamber_wall")
+
+[node name="Visual" type="ColorRect" parent="ChamberWallTop"]
+offset_left = -20.0
+offset_top = -200.0
+offset_right = 20.0
+offset_bottom = 200.0
+color = Color(0.22, 0.2, 0.2, 1)
+
+[node name="InnerBand" type="ColorRect" parent="ChamberWallTop"]
+offset_left = -10.0
+offset_top = -200.0
+offset_right = 10.0
+offset_bottom = 192.0
+color = Color(0.16, 0.14, 0.15, 0.85)
+
+[node name="Border" type="ColorRect" parent="ChamberWallTop"]
+offset_left = -24.0
+offset_top = 188.0
+offset_right = 24.0
+offset_bottom = 200.0
+color = Color(0.62, 0.5, 0.34, 1)
+
+[node name="FloorButton" parent="." instance=ExtResource("2_button")]
+position = Vector2(640, 282)
+
+[node name="Mailbox" parent="." instance=ExtResource("4_mailbox")]
+position = Vector2(1120, 560)
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(110, 560)

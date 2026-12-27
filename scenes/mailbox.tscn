@@ -1,0 +1,149 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/mailbox.gd" id="1_mailbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
+size = Vector2(56, 74)
+
+[node name="Mailbox" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_mailbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -37)
+shape = SubResource("RectangleShape2D_goal")
+
+[node name="GroundGlow" type="Polygon2D" parent="."]
+color = Color(1, 0.863, 0.545, 0.14)
+polygon = PackedVector2Array(-52, 0, -34, -64, 34, -64, 52, 0)
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.28)
+polygon = PackedVector2Array(-22, 2, -13, -2, 13, -2, 22, 2, 13, 5, -13, 5)
+
+[node name="Post" type="ColorRect" parent="."]
+offset_left = -7.0
+offset_top = -44.0
+offset_right = 7.0
+offset_bottom = 0.0
+color = Color(0.082, 0.353, 0.286, 1)
+
+[node name="PostHighlight" type="ColorRect" parent="."]
+offset_left = -7.0
+offset_top = -44.0
+offset_right = -4.0
+offset_bottom = 0.0
+color = Color(0.176, 0.616, 0.486, 0.55)
+
+[node name="BasePlate" type="ColorRect" parent="."]
+offset_left = -18.0
+offset_top = -7.0
+offset_right = 18.0
+offset_bottom = 0.0
+color = Color(0.741, 0.478, 0.114, 1)
+
+[node name="BaseHighlight" type="ColorRect" parent="."]
+offset_left = -18.0
+offset_top = -7.0
+offset_right = 18.0
+offset_bottom = -5.5
+color = Color(1, 0.863, 0.545, 0.8)
+
+[node name="BoxBody" type="Polygon2D" parent="."]
+color = Color(0.176, 0.616, 0.486, 1)
+polygon = PackedVector2Array(-26, -66, 26, -66, 28, -58, 28, -30, 24, -27, -24, -27, -28, -30, -28, -58)
+
+[node name="BoxShade" type="Polygon2D" parent="."]
+color = Color(0.082, 0.353, 0.286, 1)
+polygon = PackedVector2Array(10, -66, 26, -66, 28, -58, 28, -30, 24, -27, 10, -27)
+
+[node name="BoxRoof" type="Polygon2D" parent="."]
+color = Color(0.082, 0.353, 0.286, 1)
+polygon = PackedVector2Array(-31, -64, -22, -74, 22, -74, 31, -64)
+
+[node name="BoxRoofRim" type="ColorRect" parent="."]
+offset_left = -31.0
+offset_top = -65.5
+offset_right = 31.0
+offset_bottom = -63.5
+color = Color(0.302, 0.792, 0.643, 0.8)
+
+[node name="BoxTrim" type="ColorRect" parent="."]
+offset_left = -28.0
+offset_top = -33.0
+offset_right = 28.0
+offset_bottom = -28.0
+color = Color(0.949, 0.706, 0.243, 1)
+
+[node name="BoxSlot" type="ColorRect" parent="."]
+offset_left = -17.0
+offset_top = -58.0
+offset_right = 17.0
+offset_bottom = -50.0
+color = Color(0.04, 0.122, 0.1, 1)
+
+[node name="BoxSlotRim" type="ColorRect" parent="."]
+offset_left = -19.0
+offset_top = -60.0
+offset_right = 19.0
+offset_bottom = -58.0
+color = Color(0.302, 0.792, 0.643, 0.65)
+
+[node name="RivetLeft" type="ColorRect" parent="."]
+offset_left = -22.0
+offset_top = -43.0
+offset_right = -18.0
+offset_bottom = -39.0
+color = Color(1, 0.863, 0.545, 0.9)
+
+[node name="RivetRight" type="ColorRect" parent="."]
+offset_left = 18.0
+offset_top = -43.0
+offset_right = 22.0
+offset_bottom = -39.0
+color = Color(1, 0.863, 0.545, 0.9)
+
+[node name="FlagPole" type="ColorRect" parent="."]
+offset_left = 25.0
+offset_top = -66.0
+offset_right = 28.0
+offset_bottom = -40.0
+color = Color(0.345, 0.4, 0.475, 1)
+
+[node name="Flag" type="Polygon2D" parent="."]
+color = Color(0.831, 0.29, 0.235, 1)
+polygon = PackedVector2Array(28, -66, 46, -61, 28, -55)
+
+[node name="Envelope" type="Node2D" parent="."]
+position = Vector2(0, -92)
+
+[node name="Glow" type="Polygon2D" parent="Envelope"]
+color = Color(1, 0.863, 0.545, 0.2)
+polygon = PackedVector2Array(-38, 0, -28, -22, 0, -30, 28, -22, 38, 0, 28, 22, 0, 30, -28, 22)
+
+[node name="Border" type="Polygon2D" parent="Envelope"]
+color = Color(0.949, 0.706, 0.243, 1)
+polygon = PackedVector2Array(-24, -17, 24, -17, 24, 17, -24, 17)
+
+[node name="Paper" type="ColorRect" parent="Envelope"]
+offset_left = -21.0
+offset_top = -14.0
+offset_right = 21.0
+offset_bottom = 14.0
+color = Color(0.988, 0.969, 0.925, 1)
+
+[node name="Flap" type="Polygon2D" parent="Envelope"]
+color = Color(0.902, 0.859, 0.749, 1)
+polygon = PackedVector2Array(-21, -14, 0, 3, 21, -14)
+
+[node name="Line" type="ColorRect" parent="Envelope"]
+offset_left = -12.0
+offset_top = 6.0
+offset_right = 12.0
+offset_bottom = 8.0
+color = Color(0.82, 0.78, 0.68, 1)
+
+[node name="Seal" type="Polygon2D" parent="Envelope"]
+color = Color(0.831, 0.29, 0.235, 1)
+polygon = PackedVector2Array(-5, -2, 5, -2, 5, 7, -5, 7)

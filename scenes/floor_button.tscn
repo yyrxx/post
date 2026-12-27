@@ -1,0 +1,65 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/floor_button.gd" id="1_button"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(72, 26)
+
+[node name="FloorButton" type="Area2D"]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("1_button")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Glow" type="ColorRect" parent="."]
+offset_left = -52.0
+offset_top = -32.0
+offset_right = 52.0
+offset_bottom = 0.0
+color = Color(0.94, 0.71, 0.16, 0.22)
+
+[node name="Arrow" type="Polygon2D" parent="."]
+color = Color(0.949, 0.706, 0.243, 0.85)
+polygon = PackedVector2Array(0, -46, 11, -32, -11, -32)
+
+[node name="BaseShadow" type="ColorRect" parent="."]
+offset_left = -46.0
+offset_top = -10.0
+offset_right = 46.0
+offset_bottom = 0.0
+color = Color(0.05, 0.067, 0.102, 0.85)
+
+[node name="Base" type="Polygon2D" parent="."]
+color = Color(0.204, 0.239, 0.298, 1)
+polygon = PackedVector2Array(-42, -8, 42, -8, 44, 0, -44, 0)
+
+[node name="BaseTop" type="ColorRect" parent="."]
+offset_left = -42.0
+offset_top = -9.5
+offset_right = 42.0
+offset_bottom = -7.5
+color = Color(0.345, 0.4, 0.475, 1)
+
+[node name="RivetLeft" type="ColorRect" parent="."]
+offset_left = -38.0
+offset_top = -6.0
+offset_right = -33.0
+offset_bottom = -2.0
+color = Color(1, 0.863, 0.545, 0.85)
+
+[node name="RivetRight" type="ColorRect" parent="."]
+offset_left = 33.0
+offset_top = -6.0
+offset_right = 38.0
+offset_bottom = -2.0
+color = Color(1, 0.863, 0.545, 0.85)
+
+[node name="Cap" type="ColorRect" parent="."]
+offset_left = -32.0
+offset_top = -18.0
+offset_right = 32.0
+offset_bottom = -6.0
+color = Color(0.94, 0.71, 0.16, 1)
