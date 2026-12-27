@@ -6,7 +6,7 @@ enum GameState {
 	LOST,
 }
 
-const LEVEL_TIME_SECONDS: float = 25.0
+const LEVEL_TIME_SECONDS: float = 30.0
 
 @onready var level: Node2D = $Level1
 @onready var player: CharacterBody2D = $Player
@@ -83,7 +83,7 @@ func _on_rewind_pressed() -> void:
 	player.reset_to(level.get_spawn_position())
 	_time_left = LEVEL_TIME_SECONDS
 	hud.update_timer(_time_left, LEVEL_TIME_SECONDS)
-	hud.set_status("الشبح يتجه للزر — اعبر الباب وسلّم الرسالة!")
+	hud.set_status("الشبح يثبّت الزر — اعبر الباب والجسر إلى مكتب البريد!")
 
 
 func _on_restart_pressed() -> void:

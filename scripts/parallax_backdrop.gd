@@ -40,7 +40,7 @@ func _build_static_sky() -> void:
 
 	var sky_painter := _make_painter(SkylinePainter.Kind.SKY, 7, horizon_y)
 	sky_painter.span_left = -520.0
-	sky_painter.span_right = 1800.0
+	sky_painter.span_right = 2620.0
 	sky_painter.design_width = design_width
 	add_child(sky_painter)
 
@@ -72,7 +72,7 @@ func _make_painter(kind: int, seed_value: int, base_y: float) -> SkylinePainter:
 	painter.seed_value = seed_value
 	painter.base_y = base_y
 	painter.span_left = -520.0
-	painter.span_right = 1800.0
+	painter.span_right = 2620.0
 	painter.design_width = design_width
 	painter.design_height = design_height
 	return painter
@@ -116,7 +116,7 @@ class SkylinePainter extends Node2D:
 	var seed_value: int = 1
 	var base_y: float = 560.0
 	var span_left: float = -520.0
-	var span_right: float = 1800.0
+	var span_right: float = 2620.0
 	var design_width: float = 1280.0
 	var design_height: float = 720.0
 

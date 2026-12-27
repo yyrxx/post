@@ -50,6 +50,20 @@ const GHOST := Color(0.443, 0.859, 0.980, 1.0)
 const GHOST_SOFT := Color(0.741, 0.949, 1.0, 1.0)
 const GHOST_DEEP := Color(0.169, 0.612, 0.757, 1.0)
 
+# --- القناة والماء (المرحلة ٢) ---
+const WATER_DEEP := Color(0.055, 0.106, 0.176, 1.0)
+const WATER_MID := Color(0.106, 0.212, 0.298, 1.0)
+const WATER_LIGHT := Color(0.361, 0.639, 0.776, 1.0)
+
+# --- الحجر والجسر والخشب (المرحلة ٢) ---
+const STONE := Color(0.239, 0.227, 0.235, 1.0)
+const STONE_LIGHT := Color(0.353, 0.329, 0.322, 1.0)
+const STONE_DARK := Color(0.149, 0.145, 0.165, 1.0)
+const DECK := Color(0.275, 0.212, 0.165, 1.0)
+const ROPE := Color(0.373, 0.302, 0.235, 1.0)
+const WARM_GLOW := Color(1.0, 0.792, 0.443, 1.0)
+const BEACON := Color(0.953, 0.353, 0.278, 1.0)
+
 
 static func with_alpha(color: Color, alpha: float) -> Color:
 	return Color(color.r, color.g, color.b, alpha)
