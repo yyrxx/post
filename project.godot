@@ -7,9 +7,14 @@ config_version=5
 
 config/name="ساعي البريد والوقت"
 config/description="لعبة منصات ثنائية الأبعاد تعتمد على التعاون مع الشبح الزمني لإيصال الرسالة قبل نفاد الوقت."
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/icon="res://assets/icon.svg"
+
+[autoload]
+
+SaveManager="*res://scripts/save_manager.gd"
+GameManager="*res://scripts/game_manager.gd"
 
 [display]
 
@@ -17,7 +22,7 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation=0
+window/handheld/orientation=1
 
 [input]
 

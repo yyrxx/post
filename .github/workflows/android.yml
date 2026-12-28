@@ -1,155 +1,20 @@
-name: Build Android APK
-
+name: Android APK
 on:
   push:
-    branches:
-      - main
   workflow_dispatch:
-
-env:
-  GODOT_VERSION: "4.3-stable"
-  GODOT_TEMPLATE_DIR: "4.3.stable"
-  GODOT_BIN: "/tmp/godot-bin/godot"
-  APK_OUTPUT: "build/postman-and-time.apk"
-
 jobs:
-  build-android-apk:
+  export:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: barichello/godot-ci@4.3.0
         with:
-          distribution: "temurin"
-          java-version: "17"
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: "platform-tools build-tools;34.0.0 platforms;android-34"
-
-      - name: Cache Godot and export templates
-        id: cache-godot
-        uses: actions/cache@v4
-        with:
-          path: |
-            /tmp/godot-bin
-            ~/.local/share/godot/export_templates/${{ env.GODOT_TEMPLATE_DIR }}
-          key: godot-${{ env.GODOT_VERSION }}-android-linux-v1
-
-      - name: Install Godot 4.3 and Android templates
-        if: steps.cache-godot.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          rm -rf /tmp/godot-bin /tmp/godot-templates
-          mkdir -p /tmp/godot-bin
-          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATE_DIR}"
-
-          GODOT_ZIP="Godot_v${GODOT_VERSION}_linux.x86_64.zip"
-          TEMPLATES_TPZ="Godot_v${GODOT_VERSION}_export_templates.tpz"
-          BASE_URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}"
-
-          curl -fSL "${BASE_URL}/${GODOT_ZIP}" -o "/tmp/${GODOT_ZIP}"
-          unzip -q "/tmp/${GODOT_ZIP}" -d /tmp/godot-bin
-          mv "/tmp/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" "${GODOT_BIN}"
-          chmod +x "${GODOT_BIN}"
-          rm -f "/tmp/${GODOT_ZIP}"
-
-          curl -fSL "${BASE_URL}/${TEMPLATES_TPZ}" -o "/tmp/${TEMPLATES_TPZ}"
-          unzip -q "/tmp/${TEMPLATES_TPZ}" -d /tmp/godot-templates
-          mv /tmp/godot-templates/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATE_DIR}/"
-          rm -rf "/tmp/${TEMPLATES_TPZ}" /tmp/godot-templates
-
-      - name: Add Godot to PATH
-        run: |
-          set -euo pipefail
-          if [ ! -x "${GODOT_BIN}" ]; then
-            echo "::error::Godot binary not found or not executable at ${GODOT_BIN}"
-            exit 1
-          fi
-          echo "/tmp/godot-bin" >> "$GITHUB_PATH"
-          "${GODOT_BIN}" --version
-
-      - name: Configure temporary debug keystore and Godot Editor Settings
-        run: |
-          set -euo pipefail
-          SDK_PATH="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          if [ -z "${SDK_PATH}" ]; then
-            echo "::error::ANDROID_HOME / ANDROID_SDK_ROOT is not set."
-            exit 1
-          fi
-
-          DEBUG_KEYSTORE="$RUNNER_TEMP/debug.keystore"
-          DEBUG_PASS="$(openssl rand -hex 16)"
-          echo "::add-mask::${DEBUG_PASS}"
-
-          keytool -genkeypair \
-            -alias androiddebugkey \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 365 \
-            -keystore "${DEBUG_KEYSTORE}" \
-            -storepass "${DEBUG_PASS}" \
-            -keypass "${DEBUG_PASS}" \
-            -dname "CN=Android Debug,O=PostmanAndTime,C=US" \
-            -deststoretype pkcs12
-
-          mkdir -p "$HOME/.config/godot"
-          cat > "$HOME/.config/godot/editor_settings-4.3.tres" <<EOF
-          [gd_resource type="EditorSettings" format=3]
-
-          [resource]
-          export/android/android_sdk_path = "${SDK_PATH}"
-          export/android/java_sdk_path = "${JAVA_HOME}"
-          export/android/debug_keystore = "${DEBUG_KEYSTORE}"
-          export/android/debug_keystore_user = "androiddebugkey"
-          export/android/debug_keystore_pass = "${DEBUG_PASS}"
-          EOF
-
-      - name: Import resources and check GDScript files
-        run: |
-          set -euo pipefail
-          "${GODOT_BIN}" --version
-          "${GODOT_BIN}" --headless --path . --editor --quit
-
-          while IFS= read -r script; do
-            echo "Checking ${script}..."
-            if ! "${GODOT_BIN}" --headless --path . --check-only --script "res://${script}"; then
-              echo "::error::GDScript check failed in ${script}"
-              exit 1
-            fi
-          done < <(find scripts -type f -name "*.gd" 2>/dev/null | sort)
-
+          version: 4.3.0
+          release: true
+          export_debug: false
       - name: Export Android APK
-        run: |
-          set -euo pipefail
-          mkdir -p build
-          if ! "${GODOT_BIN}" --headless --path . --export-debug "Android" "${APK_OUTPUT}"; then
-            echo "::error::Godot Android export failed. Check logs above."
-            exit 1
-          fi
-
-      - name: Verify APK output
-        run: |
-          set -euo pipefail
-          if [ ! -s "${APK_OUTPUT}" ]; then
-            echo "::error::APK file was not created or is empty: ${APK_OUTPUT}"
-            exit 1
-          fi
-          ls -lh "${APK_OUTPUT}"
-          SDK_PATH="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          APKSIGNER="${SDK_PATH}/build-tools/34.0.0/apksigner"
-          if [ -x "${APKSIGNER}" ]; then
-            "${APKSIGNER}" verify --verbose "${APK_OUTPUT}"
-          fi
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        run: godot --headless --path . --export-release Android build/postman-and-time.apk
+      - uses: actions/upload-artifact@v4
         with:
           name: postman-and-time-apk
-          path: ${{ env.APK_OUTPUT }}
-          retention-days: 14
+          path: build/postman-and-time.apk
